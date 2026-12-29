@@ -1,0 +1,22 @@
+/* Protección de fotos: dificulta copiar y capturar, no lo impide por completo */
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Ocultar únicamente las fotos personales con velo suave sin afectar fondos ni bordes */
+html.fotos-ocultas .hero-bg,
+html.fotos-ocultas .carousel-slide img {
+  opacity: 0.04 !important;
+  filter: blur(12px) !important;
+  transition: none !important;
+}
+
+@media print {
+  body {
+    display: none !important;
+  }
+}
